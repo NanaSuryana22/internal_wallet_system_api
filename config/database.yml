@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  username: <%= ENV.fetch("POSTGRES_USER", "postgres") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD") { raise "POSTGRES_PASSWORD is required in production" if Rails.env.production?; "dev" } %>
+  host: <%= ENV.fetch("POSTGRES_HOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("POSTGRES_PORT", 5432) %>
+
+development:
+  <<: *default
+  database: internal_wallet_system_development
+
+test:
+  <<: *default
+  database: internal_wallet_system_test
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("POSTGRES_DATABASE", "internal_wallet_system_production") %>
